@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'index.html' %}
+{% block content %}
+<head>
+<style>
+    .form-check-input:checked {
+        background-color: #5bc0de;  /* Light Blue */
+        border-color: #5bc0de;
+    }
+    .toggle-label {
+        font-weight: 500;
+        margin-left: 10px;
+    }
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customers</title>
+</head>
+<body>
+    <div>
+        <h1 class="page-title fw-medium fs-18 mb-2"></h1>
+        <p></p>
+    </div>
+    <div class="col-xl-12">
+        <div class="card custom-card">
+            <div class="card-header justify-content-between">
+                <div class="card-title">
+                    <h3>Edit Vendor Availability & Calendar</h3>
+                </div>                      
+            </div>
+            <div class="card-body">
+                <form class="row g-3 mt-0">
+                    <div class="col-md-6">
+                        <label class="form-label">Vendor Name</label>
+                        <select id="inputState" class="form-select form-select-lg">
+                            <option selected>Select Vendor.....</option>
+                            <option>Blue Ocean Resort</option>
+                            <option>Skyline Travels</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Service Type</label>
+                            <select id="inputState" class="form-select form-select-lg">
+                            <option selected>Select Service Type.....</option>
+                            <option>Hotel Room</option>
+                            <option>Vehicle</option>
+                            <option>Tour Guide</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">From Date</label>
+                      <input type="date" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">To Date</label>
+                      <input type="date" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label">Room / Slot Count</label>
+                      <input type="number" class="form-control" placeholder="Enter available count">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label d-block">Availability Status</label>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="availability" id="available" checked>
+                        <label class="form-check-label" for="available">Available</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="availability" id="blocked">
+                      <label class="form-check-label" for="blocked">Blocked</label>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <label for="inputState" class="form-label">Unavailable Notes / Reason</label>
+                    <textarea class="form-control" id="text-area" rows="1"></textarea>
+                  </div>
+                  <div class="col-md-6">
+                  <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" role="switch" id="switch-primary" checked="">
+                    <label class="form-check-label" for="switch-primary">Active</label>
+                  </div>
+                  </div>
+                  <div class="col-12 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Update</button>
+                    <button type="button" class="btn btn-danger-light btn-wave">Cancel</button>
+                  </div>
+                </form><br>
+            </div>
+        </div>
+    <div class="card-footer d-none border-top-0">
+                      <!-- Prism Code -->
+    <pre class="language-html"><code class="language-html">&lt;form class="row g-3 mt-0"&gt;
+        &lt;div class="col-md-6"&gt;
+        &lt;label class="form-label"&gt;First Name&lt;/label&gt;
+        &lt;input type="text" class="form-control" placeholder="First name"
+            aria-label="First name"&gt;
+        &lt;/div&gt;
+        &lt;div class="col-md-6"&gt;
+        &lt;label class="form-label"&gt;Last Name&lt;/label&gt;
+        &lt;input type="text" class="form-control" placeholder="Last name"
+            aria-label="Last name"&gt;
+        &lt;/div&gt;
+        &lt;div class="col-md-6"&gt;
+        &lt;label for="inputEmail4" class="form-label"&gt;Email&lt;/label&gt;
+        &lt;input type="email" class="form-control" id="inputEmail4"&gt;
+        &lt;/div&gt;
+        &lt;div class="col-md-6"&gt;
+        &lt;label for="inputPassword4" class="form-label"&gt;Password&lt;/label&gt;
+        &lt;input type="password" class="form-control" id="inputPassword4"&gt;
+        &lt;/div&gt;
+        &lt;div class="col-12"&gt;
+        &lt;label for="inputAddress" class="form-label"&gt;Address&lt;/label&gt;
+        &lt;input type="text" class="form-control" id="inputAddress"
+            placeholder="1234 Main St"&gt;
+        &lt;/div&gt;
+        &lt;div class="col-12"&gt;
+        &lt;label for="inputAddress2" class="form-label"&gt;Address 2&lt;/label&gt;
+        &lt;input type="text" class="form-control" id="inputAddress2"
+            placeholder="Apartment, studio, or floor"&gt;
+        &lt;/div&gt;
+        &lt;div class="col-md-6"&gt;
+        &lt;label for="inputCity" class="form-label"&gt;City&lt;/label&gt;
+        &lt;input type="text" class="form-control" id="inputCity"&gt;
+        &lt;/div&gt;
+        &lt;div class="col-md-4"&gt;
+        &lt;label for="inputState" class="form-label"&gt;State&lt;/label&gt;
+        &lt;select id="inputState" class="form-select"&gt;
+            &lt;option selected&gt;Choose...&lt;/option&gt;
+            &lt;option&gt;...&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;div class="col-md-2"&gt;
+        &lt;label for="inputZip" class="form-label"&gt;Zip&lt;/label&gt;
+        &lt;input type="text" class="form-control" id="inputZip"&gt;
+        &lt;/div&gt;
+        &lt;div class="col-12"&gt;
+        &lt;div class="form-check"&gt;
+            &lt;input class="form-check-input" type="checkbox" id="gridCheck3"&gt;
+            &lt;label class="form-check-label" for="gridCheck3"&gt;
+                Check me out
+            &lt;/label&gt;
+        &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="col-12"&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Sign in&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;/form&gt;</code></pre>
+<!-- Prism Code -->
+      </div>
+    </div>
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card custom-card">
+                <div class="card-header justify-content-between">
+                    <div class="card-title">Vendor Availability Lists</div>
+                    <div class="d-flex justify-content-end mb-3">
+                        <button class="btn btn-success btn-sm me-2" onclick="exportExcel()">Export to Excel</button>
+                        <button class="btn btn-danger btn-sm" onclick="exportPDF()">Export to PDF</button>
+                    </div>
+                </div>  
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table text-nowrap">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th scope="col">S.No</th>
+                                    <th scope="col">Action</th>
+                                    <th scope="col">Vendor Name</th>
+                                    <th scope="col">Service Type</th>
+                                    <th scope="col">From Date</th>
+                                    <th scope="col">To Date</th>
+                                    <th scope="col">Room / Slot Count</th>
+                                    <th scope="col">Unavailable Notes / Reason</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">01</th>
+                                    <td>
+                                        <div class="hstack gap-2 fs-15">
+                                            <a href="{% url 'editvendoravailablity' %}" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+                                            <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-delete-bin-line"></i></a>
+                                        </div>
+                                    </td>
+                                    <td>Hotel Room</td>
+                                    <td>Licence</td>
+                                    <td>12/2/2025</td>
+                                    <td>12/3/2025</td>
+                                    
+                                    <td>5</td>
+                                    <td>Rooms Available</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+                               <tr>
+                                    <th scope="row">02</th>
+                                    <td>
+                                        <div class="hstack gap-2 fs-15">
+                                            <a href="{% url 'editvendoravailablity' %}" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+                                            <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-lock-line"></i></a>
+                                        </div>
+                                    </td>
+                                    <td>Hotel Room</td>
+                                    <td>Licence</td>
+                                   
+                                    <td>12/3/2025</td>
+                                     <td>12/2/2025</td>
+                                    <td>5</td>
+                                    <td>Rooms Un Available</td>
+                                    <td><span class="badge bg-danger">Inactive</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer d-none border-top-0">
+<!-- Prism Code -->
+                    <pre class="language-html"><code class="language-html">&lt;div class="table-responsive"&gt;
+                            &lt;table class="table text-nowrap"&gt;
+                            &lt;thead class="table-primary"&gt;
+                            &lt;tr&gt;
+                            &lt;th scope="col"&gt;S.No&lt;/th&gt;
+                            &lt;th scope="col"&gt;Team&lt;/th&gt;
+                            &lt;th scope="col"&gt;Matches Won&lt;/th&gt;
+                            &lt;th scope="col"&gt;Win Ratio&lt;/th&gt;
+                            &lt;/tr&gt;
+                            &lt;/thead&gt;
+                            &lt;tbody&gt;
+                            &lt;tr&gt;
+                            &lt;th scope="row"&gt;
+                             01
+                            &lt;/th&gt;
+                            &lt;td&gt;
+                            Manchester
+                            &lt;/td&gt;
+                            &lt;td&gt;
+                            232
+                            &lt;/td&gt;
+                            &lt;td&gt;
+                            &lt;span class="badge bg-primary"&gt;42%&lt;/span&gt;
+                            &lt;/td&gt;
+                            &lt;/tr&gt;
+                            &lt;tr&gt;
+                            &lt;th scope="row"&gt;
+                                    02
+                                &lt;/th&gt;
+                                &lt;td&gt;
+                                    Barcelona
+                                &lt;/td&gt;
+                                &lt;td&gt;
+                                    175
+                                &lt;/td&gt;
+                                &lt;td&gt;&lt;span class="badge bg-primary"&gt;58%&lt;/span&gt;&lt;/td&gt;
+                            &lt;/tr&gt;
+                            &lt;tr&gt;
+                                &lt;th scope="row"&gt;
+                                    03
+                                &lt;/th&gt;
+                                &lt;td&gt;
+                                    Portugal
+                                &lt;/td&gt;
+                                &lt;td&gt;
+                                    126
+                                &lt;/td&gt;
+                                &lt;td&gt;&lt;span class="badge bg-primary"&gt;32%&lt;/span&gt;&lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/tbody&gt;
+                        &lt;tfoot class="table-primary"&gt;
+                            &lt;tr&gt;
+                                &lt;th scope="row"&gt;
+                                    Total
+                                &lt;/th&gt;
+                                &lt;td&gt;
+                                    United States
+                                &lt;/td&gt;
+                                &lt;td&gt;
+                                    558
+                                &lt;/td&gt;
+                                &lt;td&gt;&lt;span class="badge bg-primary"&gt;56%&lt;/span&gt;&lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/tfoot&gt;
+                    &lt;/table&gt;
+                &lt;/div&gt;</code></pre>
+<!-- Prism Code -->
+            </div>
+        </div>
+    </div>                 
+    </div>
+</div>
+
+                
+ <!-- SheetJS for Excel -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- jsPDF & AutoTable for PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+
+
+ 
+<script>
+    /* --- Robust exportExcel with auto-detect date columns --- */
+
+function exportExcel() {
+  var table = document.querySelector("table");
+  if (!table) {
+    alert("No table element found on the page.");
+    return;
+  }
+
+  var wb = XLSX.utils.table_to_book(table, { sheet: "Vendor Availability List" });
+  var wsName = wb.SheetNames[0];
+  var ws = wb.Sheets[wsName];
+
+  // Helpers
+  function colOf(cellAddr) {
+    return cellAddr.replace(/\d+/g, '');
+  }
+
+  // Excel serial number conversion (accounts for 1900 leap bug)
+  function dateToExcelSerial(date) {
+    // date is a JS Date
+    var utc = Date.UTC(
+      date.getFullYear(),
+      date.getMonth(),
+      date.getDate(),
+      date.getHours(),
+      date.getMinutes(),
+      date.getSeconds()
+    );
+    var epoch = Date.UTC(1899, 11, 30); // 1899-12-30
+    var serial = (utc - epoch) / 86400000;
+    // Excel incorrectly treats 1900 as a leap year. Serial 60 is 1900-02-29 (nonexistent).
+    // For dates >= 1900-03-01 we must add 1 to the serial to match Excel's system.
+    // That means any serial >= 60 should be incremented by 1.
+    if (serial >= 60) serial += 1;
+    return serial;
+  }
+
+  // Robust date parser
+  function parseToDate(value) {
+    if (value == null) return null;
+    var s = String(value).trim();
+    if (!s) return null;
+
+    // remove ordinal suffixes like '1st', '2nd', '3rd'
+    s = s.replace(/(\d)(st|nd|rd|th)\b/gi, '$1');
+
+    // Try ISO / RFC / JS Date first (handles "2025-10-21T13:00:00", etc.)
+    var iso = Date.parse(s);
+    if (!isNaN(iso)) {
+      return new Date(iso);
+    }
+
+    // Common separators to unify
+    var parts;
+
+    // 1) DD-MM-YYYY or DD/MM/YYYY or D-M-YYYY (and with optional time after space)
+    var m = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})(?:\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[APMapm]{2})?))?$/);
+    if (m) {
+      var dd = parseInt(m[1], 10);
+      var mm = parseInt(m[2], 10) - 1;
+      var yyyy = parseInt(m[3], 10);
+      var dt = new Date(yyyy, mm, dd);
+      if (m[4]) {
+        // parse time part (simple)
+        var timeStr = m[4].trim();
+        var timeDate = Date.parse('1970-01-01T' + timeStr);
+        if (!isNaN(timeDate)) {
+          var td = new Date(timeDate);
+          dt.setHours(td.getHours(), td.getMinutes(), td.getSeconds());
+        } else {
+          var hm = timeStr.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([APMapm]{2})?/);
+          if (hm) {
+            var hh = parseInt(hm[1], 10);
+            var mi = parseInt(hm[2], 10);
+            var ss = hm[3] ? parseInt(hm[3], 10) : 0;
+            var ampm = hm[4];
+            if (ampm) {
+              var a = ampm.toLowerCase();
+              if (a === 'pm' && hh < 12) hh += 12;
+              if (a === 'am' && hh === 12) hh = 0;
+            }
+            dt.setHours(hh, mi, ss);
+          }
+        }
+      }
+      return isNaN(dt) ? null : dt;
+    }
+
+    // 2) YYYY-MM-DD or YYYY/MM/DD
+    m = s.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})(?:\s+(.+))?$/);
+    if (m) {
+      var yyyy2 = parseInt(m[1], 10);
+      var mm2 = parseInt(m[2], 10) - 1;
+      var dd2 = parseInt(m[3], 10);
+      var dt2 = new Date(yyyy2, mm2, dd2);
+      if (m[4]) {
+        var tail = m[4].trim();
+        var parsedTail = Date.parse(yyyy2 + '-' + String(mm2 + 1).padStart(2, '0') + '-' + String(dd2).padStart(2, '0') + ' ' + tail);
+        if (!isNaN(parsedTail)) dt2 = new Date(parsedTail);
+      }
+      return isNaN(dt2) ? null : dt2;
+    }
+
+    // 3) DD MMM YYYY (e.g., 21 Oct 2025) or D Month YYYY
+    m = s.match(/^(\d{1,2})\s+([A-Za-z]{3,}|[A-Za-z]+)\.?\s+(\d{4})(?:\s+(.+))?$/);
+    if (m) {
+      var dd3 = parseInt(m[1], 10);
+      var mon3 = m[2].substr(0,3).toLowerCase();
+      var months = { jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11 };
+      if (months[mon3] === undefined) return null;
+      var mm3 = months[mon3];
+      var yy3 = parseInt(m[3], 10);
+      var dt3 = new Date(yy3, mm3, dd3);
+      if (m[4]) {
+        var tail2 = m[4].trim();
+        var parsedTail2 = Date.parse(yy3 + '-' + String(mm3 + 1).padStart(2, '0') + '-' + String(dd3).padStart(2, '0') + ' ' + tail2);
+        if (!isNaN(parsedTail2)) dt3 = new Date(parsedTail2);
+      }
+      return isNaN(dt3) ? null : dt3;
+    }
+
+    // 4) Ambiguous mm/dd/yyyy vs dd/mm/yyyy detection: if first part > 12 treat as dd/mm/yyyy
+    m = s.match(/^(\d{1,2})[\/](\d{1,2})[\/](\d{4})$/);
+    if (m) {
+      var p1 = parseInt(m[1], 10);
+      var p2 = parseInt(m[2], 10);
+      var p3 = parseInt(m[3], 10);
+      if (p1 > 12) { // likely DD/MM/YYYY
+        var dd4 = p1, mm4 = p2 - 1, yy4 = p3;
+        var dt4 = new Date(yy4, mm4, dd4);
+        return isNaN(dt4) ? null : dt4;
+      } else {
+        // treat as MM/DD/YYYY
+        var mm5 = p1 - 1, dd5 = p2, yy5 = p3;
+        var dt5 = new Date(yy5, mm5, dd5);
+        return isNaN(dt5) ? null : dt5;
+      }
+    }
+
+    // Last resort: let Date.parse try one more time
+    var fallback = Date.parse(s);
+    if (!isNaN(fallback)) return new Date(fallback);
+
+    return null;
+  }
+
+  // -------------- Step 1: detect header row → find date-like columns --------------
+  var headerRow = 1;
+  var headerCols = {}; // map colLetter -> headerText
+  var range = XLSX.utils.decode_range(ws['!ref'] || "A1:A1");
+
+  for (var C = range.s.c; C <= range.e.c; ++C) {
+    var addr = XLSX.utils.encode_col(C) + headerRow;
+    var cell = ws[addr];
+    if (cell && (cell.v !== undefined && cell.v !== null)) {
+      headerCols[XLSX.utils.encode_col(C)] = String(cell.v).trim();
+    }
+  }
+
+  var dateColLetters = new Set();
+  var dateHeaderRegex = /\b(date|from|to|start|end|valid|available|booking|on)\b/i;
+  for (var col in headerCols) {
+    if (dateHeaderRegex.test(headerCols[col])) dateColLetters.add(col);
+  }
+
+  if (dateColLetters.size === 0) {
+    // sample first N rows to infer date columns
+    var sampleRows = Math.min(6, range.e.r);
+    for (var C2 = range.s.c; C2 <= range.e.c; ++C2) {
+      var colLetter = XLSX.utils.encode_col(C2);
+      var dateCount = 0, totalCount = 0;
+      for (var r = 2; r <= Math.min(2 + sampleRows, range.e.r + 1); ++r) {
+        var a = colLetter + r;
+        var cellx = ws[a];
+        if (!cellx || cellx.v == null) continue;
+        totalCount++;
+        // if already numeric and likely Excel date -> count
+        if (cellx.t === 'n' && typeof cellx.v === 'number' && cellx.v > 0 && cellx.v < 60000) {
+          dateCount++;
+        } else if (parseToDate(cellx.v)) {
+          dateCount++;
+        }
+      }
+      if (totalCount > 0 && dateCount / totalCount >= 0.6) {
+        dateColLetters.add(colLetter);
+      }
+    }
+  }
+
+  // -------------- Step 2: iterate cells inside sheet range and convert --------------
+  for (var R = range.s.r; R <= range.e.r; ++R) {
+    for (var C3 = range.s.c; C3 <= range.e.c; ++C3) {
+      var addr = XLSX.utils.encode_col(C3) + (R + 1);
+      var cell = ws[addr];
+      if (!cell || cell.v == null) continue;
+      var colLetter = colOf(addr);
+      var raw = cell.v;
+      var rawStr = String(raw).trim();
+
+      // If already numeric and with a date-like z/format, keep as date number
+      if (cell.t === 'n' && (/^[dmyhsDMYHS\-\s\/:.,()]+$/.test(cell.z || '') || typeof cell.v === 'number')) {
+        // assume it is already a correct Excel date/number; leave as-is
+        continue;
+      }
+
+      if (dateColLetters.has(colLetter)) {
+        var dt = parseToDate(rawStr);
+        if (dt) {
+          ws[addr].t = 'n';
+          ws[addr].v = dateToExcelSerial(dt);
+          ws[addr].z = 'dd-mmm-yyyy;@';
+          continue;
+        } else {
+          // couldn't parse -> keep as text
+          ws[addr].t = 's';
+          ws[addr].v = rawStr;
+          continue;
+        }
+      }
+
+      // Phone/mobile detection: keep as text (accepts +, digits, spaces, hyphens, parentheses)
+      if (/^[+\d\(\)\s-]{6,20}$/.test(rawStr) && /[0-9]/.test(rawStr)) {
+        ws[addr].t = 's';
+        ws[addr].v = rawStr;
+        continue;
+      }
+
+      // Long numeric IDs -> treat as text to avoid scientific notation
+      if (typeof raw === 'number' && String(raw).length >= 9) {
+        ws[addr].t = 's';
+        ws[addr].v = String(raw);
+        continue;
+      }
+
+      // Otherwise, ensure strings are typed correctly
+      if (typeof raw === 'string') {
+        ws[addr].t = 's';
+        ws[addr].v = raw;
+      }
+    }
+  }
+
+  // Optional props
+  wb.Props = {
+    Title: "Vendor Availability & Rate Data",
+    Subject: "Tour Management System",
+    Author: "Tijo Joseph",
+    CreatedDate: new Date()
+  };
+
+  var fileName = "Vendor_Availability_List_" + new Date().toISOString().split('T')[0] + ".xlsx";
+  XLSX.writeFile(wb, fileName);
+}
+
+
+
+
+    // ✅ Export to PDF
+    async function exportPDF() {
+        const { jsPDF } = window.jspdf;
+        var doc = new jsPDF();
+        doc.autoTable({ html: 'table' });
+        doc.save("Vendor_Availability_Lists.pdf");
+    }
+</script>
+
+</body>
+</html>
+{% endblock %}

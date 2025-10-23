@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'index.html' %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container mt-5">
+  <div class="card shadow-lg p-4">
+    <h4 class="mb-4 text-center">💰 Edit Dynamic Pricing</h4>
+    <form id="pricingForm">
+
+      <!-- Vendor Cost -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Vendor Cost (₹)</label>
+          <input type="number" class="form-control" id="vendorCost" placeholder="Enter total vendor cost" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Markup Type</label>
+          <select class="form-select" id="markupType">
+            <option selected disabled>Select Type</option>
+            <option value="fixed">Fixed</option>
+            <option value="percentage">Percentage</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Markup and Selling Price -->
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Markup Value</label>
+          <input type="number" class="form-control" id="markupValue" placeholder="Enter value (₹ or %)" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Selling Price (₹)</label>
+          <input type="text" class="form-control bg-light" id="sellingPrice" readonly>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Discount / Offer (₹)</label>
+          <input type="number" class="form-control" id="discount" placeholder="Optional">
+        </div>
+      </div>
+
+      <!-- Final Price -->
+      <div class="row mb-3">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold text-success">Final Price (₹)</label>
+          <input type="text" class="form-control bg-light text-success fw-bold" id="finalPrice" readonly>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label fw-semibold">Valid From – To</label>
+          <div class="input-group">
+            <input type="date" class="form-control" id="validFrom">
+            <span class="input-group-text">to</span>
+            <input type="date" class="form-control" id="validTo">
+          </div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+       <div class="col-md-6">
+          <div class="form-check form-switch mb-2">
+            <input class="form-check-input" type="checkbox" role="switch" id="switch-primary" checked="">
+            <label class="form-check-label" for="switch-primary">Active</label>
+          </div>
+        </div>
+        <div class="mt-4">
+          <button type="button" class="btn btn-success px-4" onclick="calculatePrice()">⚙️ Calculate</button>
+          <button type="submit" class="btn btn-primary px-4"><i class="bi bi-arrow-repeat me-1"></i> Update</button>
+          <button type="button" class="btn btn-danger-light btn-wave"><i class="bi bi-x-circle me-1"></i>Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="card shadow-sm mt-5 p-4">
+    <h5 class="mb-3"><i class="bi bi-table"></i> Dynamic Pricing List</h5>
+      <div class="d-flex justify-content-end mb-3">
+        <button class="btn btn-success btn-sm me-2" onclick="exportExcel()">Export to Excel</button>
+        <button class="btn btn-danger btn-sm" onclick="exportPDF()">Export to PDF</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table text-nowrap">
+          <thead class="table-primary">
+            <tr>
+              <th scope="col">S.No</th>
+              <th scope="col">Action</th>
+              <th scope="col">Vendor Cost</th>
+              <th scope="col">Markup Type</th>
+              <th scope="col">Markup Value</th>
+              <th scope="col">Selling Price (₹)</th>
+              <th scope="col">Discount (₹)</th>
+              <th scope="col">Final Price (₹)</th>
+              <th scope="col">Valid From</th>
+              <th scope="col">Valid To</th>
+              <th scope="col">Remarks</th>
+              <th scope="col">Status</th>
+            </tr>
+            </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">01</th>
+                  <td>
+                    <div class="hstack gap-2 fs-15">
+                      <a href="{% url 'editdynamicpricing' %}" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+                      <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-delete-bin-line"></i></a>
+                    </div>
+                  </td>
+                  <td>25,000</td>
+                  <td>Percentage</td>
+                  <td>15%</td>
+                  <td>28,750</td>
+                  <td>1,000</td>
+                  <td>27,750</td>
+                  <td>2025-11-01</td>
+                  <td>2025-12-3</td>
+                  <td>Winter Season Offer</td>
+                  <td><span class="badge bg-success">Active</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">01</th>
+                  <td>
+                    <div class="hstack gap-2 fs-15">
+                      <a href="{% url 'editdynamicpricing' %}" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+                      <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-delete-bin-line"></i></a>
+                    </div>
+                  </td>
+                  <td>25,000</td>
+                  <td>Percentage</td>
+                  <td>15%</td>
+                  <td>28,750</td>
+                  <td>1,000</td>
+                  <td>27,750</td>
+                  <td>2025-11-01</td>
+                  <td>2025-12-3</td>
+                  <td>Winter Season Offer</td>
+                  <td><span class="badge bg-danger">Inactive</span></td>
+                </tr>
+              </tbody>
+            </table>
+    </div>
+  </div>
+</div>
+
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<script>
+  function calculatePrice() {
+    const vendorCost = parseFloat(document.getElementById("vendorCost").value) || 0;
+    const markupType = document.getElementById("markupType").value;
+    const markupValue = parseFloat(document.getElementById("markupValue").value) || 0;
+    const discount = parseFloat(document.getElementById("discount").value) || 0;
+
+    let sellingPrice = 0;
+    if (markupType === "percentage") {
+      sellingPrice = vendorCost + (vendorCost * (markupValue / 100));
+    } else if (markupType === "fixed") {
+      sellingPrice = vendorCost + markupValue;
+    } else {
+      alert("Please select a Markup Type!");
+      return;
+    }
+
+    const finalPrice = sellingPrice - discount;
+
+    document.getElementById("sellingPrice").value = sellingPrice.toFixed(2);
+    document.getElementById("finalPrice").value = finalPrice.toFixed(2);
+  }
+</script>
+
+
+<script>
+    // ✅ Export to Excel
+    function exportExcel() {
+        var table = document.querySelector("table");
+        var wb = XLSX.utils.table_to_book(table, { sheet: "Customers" });
+        XLSX.writeFile(wb, "dynamic_pricing.xlsx");
+    }
+
+    // ✅ Export to PDF
+    async function exportPDF() {
+        const { jsPDF } = window.jspdf;
+        var doc = new jsPDF();
+        doc.autoTable({ html: 'table' });
+        doc.save("dynamic_pricing.pdf");
+    }
+</script>
+
+</body>
+</html>
+{% endblock %}

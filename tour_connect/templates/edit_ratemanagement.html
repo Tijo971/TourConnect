@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'index.html' %}
+{% block content %}
+<head>
+<style>
+    .form-check-input:checked {
+        background-color: #5bc0de;  /* Light Blue */
+        border-color: #5bc0de;
+    }
+    .toggle-label {
+        font-weight: 500;
+        margin-left: 10px;
+    }
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customers</title>
+</head>
+<body>
+    <div>
+        <h1 class="page-title fw-medium fs-18 mb-2"></h1>
+        <p></p>
+    </div>
+    <div class="col-xl-12">
+        <div class="card custom-card">
+            <div class="card-header justify-content-between">
+                <div class="card-title">
+                    <h3>Edit Vendor Rate Management</h3>
+                </div>                      
+            </div>
+            <div class="card-body">
+                <form class="row g-3 mt-0">
+                    <div class="col-md-6">
+                        <label class="form-label">Vendor Name</label>
+                        <select class="form-select">
+                            <option>Select Vendor</option>
+                            <option>Skyline Travels</option>
+                            <option>Blue Ocean Resorts</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Rate Model</label>
+                        <div class="d-flex gap-3">
+                        <div><input type="radio" name="rateModel" id="seasonal"> <label for="seasonal">Seasonal</label></div>
+                        <div><input type="radio" name="rateModel" id="negotiated"> <label for="negotiated">Negotiated</label></div>
+                        <div><input type="radio" name="rateModel" id="contract"> <label for="contract">Contract-Based</label></div>
+                    </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="inputEmail4" class="form-label">Effective From</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="inputEmail4" class="form-label">Effective To</label>
+                       <input type="date" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="inputState" class="form-label">Base Rate</label>
+                        <input type="number" class="form-control" placeholder="Enter base rate">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="inputAddress" class="form-label">Discount (%)</label>
+                        <input type="number" class="form-control" placeholder="Enter discount if any">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Payment Terms</label>
+                        <textarea class="form-control" rows="3" placeholder="e.g. 50% advance, 50% on travel"></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Notes / Terms</label>
+                        <textarea class="form-control" rows="3" placeholder="e.g. 50% advance, 50% on travel"></textarea>
+
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-check form-switch mb-2">
+                            <input class="form-check-input" type="checkbox" role="switch" id="switch-primary" checked="">
+                            <label class="form-check-label" for="switch-primary">Active</label>
+                        </div>
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Update</button>
+                        <button type="button" class="btn btn-danger-light btn-wave">Cancel</button>
+                    </div>
+                </form><br>
+            </div>
+        </div>
+    <div class="card-footer d-none border-top-0">
+<!-- Prism Code -->
+<pre class="language-html"><code class="language-html">&lt;form class="row g-3 mt-0"&gt;
+    &lt;div class="col-md-6"&gt;
+        &lt;label class="form-label"&gt;First Name&lt;/label&gt;
+        &lt;input type="text" class="form-control" placeholder="First name"
+            aria-label="First name"&gt;
+    &lt;/div&gt;
+    &lt;div class="col-md-6"&gt;
+        &lt;label class="form-label"&gt;Last Name&lt;/label&gt;
+        &lt;input type="text" class="form-control" placeholder="Last name"
+            aria-label="Last name"&gt;
+    &lt;/div&gt;
+    &lt;div class="col-md-6"&gt;
+        &lt;label for="inputEmail4" class="form-label"&gt;Email&lt;/label&gt;
+        &lt;input type="email" class="form-control" id="inputEmail4"&gt;
+    &lt;/div&gt;
+    &lt;div class="col-md-6"&gt;
+        &lt;label for="inputPassword4" class="form-label"&gt;Password&lt;/label&gt;
+        &lt;input type="password" class="form-control" id="inputPassword4"&gt;
+    &lt;/div&gt;
+    &lt;div class="col-12"&gt;
+        &lt;label for="inputAddress" class="form-label"&gt;Address&lt;/label&gt;
+        &lt;input type="text" class="form-control" id="inputAddress"
+            placeholder="1234 Main St"&gt;
+    &lt;/div&gt;
+    &lt;div class="col-12"&gt;
+        &lt;label for="inputAddress2" class="form-label"&gt;Address 2&lt;/label&gt;
+        &lt;input type="text" class="form-control" id="inputAddress2"
+            placeholder="Apartment, studio, or floor"&gt;
+    &lt;/div&gt;
+    &lt;div class="col-md-6"&gt;
+        &lt;label for="inputCity" class="form-label"&gt;City&lt;/label&gt;
+        &lt;input type="text" class="form-control" id="inputCity"&gt;
+    &lt;/div&gt;
+    &lt;div class="col-md-4"&gt;
+        &lt;label for="inputState" class="form-label"&gt;State&lt;/label&gt;
+        &lt;select id="inputState" class="form-select"&gt;
+            &lt;option selected&gt;Choose...&lt;/option&gt;
+            &lt;option&gt;...&lt;/option&gt;
+        &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;div class="col-md-2"&gt;
+        &lt;label for="inputZip" class="form-label"&gt;Zip&lt;/label&gt;
+        &lt;input type="text" class="form-control" id="inputZip"&gt;
+    &lt;/div&gt;
+    &lt;div class="col-12"&gt;
+        &lt;div class="form-check"&gt;
+            &lt;input class="form-check-input" type="checkbox" id="gridCheck3"&gt;
+            &lt;label class="form-check-label" for="gridCheck3"&gt;
+                Check me out
+            &lt;/label&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="col-12"&gt;
+        &lt;button type="submit" class="btn btn-primary"&gt;Sign in&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+<!-- Prism Code -->
+</div>
+</div>
+<div class="row">
+    <div class="col-xl-12">
+        <div class="card custom-card">
+            <div class="card-header justify-content-between">
+                <div class="card-title">Vendor Rate Lists</div>
+                    <div class="d-flex justify-content-end mb-3">
+                        <button class="btn btn-success btn-sm me-2" onclick="exportExcel()">Export to Excel</button>
+                        <button class="btn btn-danger btn-sm" onclick="exportPDF()">Export to PDF</button>
+                    </div>
+                </div>  
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table text-nowrap">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th scope="col">S.No</th>
+                                    <th scope="col">Action</th>
+                                    <th scope="col">Vendor Name</th>
+                                    <th scope="col">Rate Model</th>
+                                    <th scope="col">Effective From</th>
+                                    <th scope="col">Effective To</th>
+                                    <th scope="col">Base Rate</th>
+                                    <th scope="col">Discount (%)</th>
+                                    <th scope="col">Payment Terms</th>
+                                    <th scope="col">Notes / Terms</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">01</th>
+                                    <td>
+                                        <div class="hstack gap-2 fs-15">
+                                            <a href="{% url 'editratemanagement' %}" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+                                            <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-delete-bin-line"></i></a>
+                                        </div>
+                                    </td>
+                                    <td>Hotels</td>
+                                    <td>XYZ</td>
+                                    <td>2/1/2025</td>
+                                    <td>3/2/2025</td>
+                                    <td>25000</td>
+                                    <td>10%</td>
+                                    <td>bla bla bla....</td>
+                                    <td>bla bla bla....</td>
+                                     <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">02</th>
+                                    <td>
+                                        <div class="hstack gap-2 fs-15">
+                                            <a href="{% url 'editratemanagement' %}" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+                                            <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-delete-bin-line"></i></a>
+                                        </div>
+                                    </td>
+                                    <td>Hotels</td>
+                                    <td>XYZ</td>
+                                    <td>2/1/2025</td>
+                                    <td>3/2/2025</td>
+                                    <td>25000</td>
+                                    <td>10%</td>
+                                    <td>bla bla bla....</td>
+                                    <td>bla bla bla....</td>
+                                     <td><span class="badge bg-success">Active</span></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">03</th>
+                                        <td>
+                                            <div class="hstack gap-2 fs-15">
+                                                <a href="{% url 'editratemanagement' %}" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+                                                <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-delete-bin-line"></i></a>
+                                            </div>
+                                        </td>
+                                        <td>Hotels</td>
+                                        <td>XYZ</td>
+                                        <td>2/1/2025</td>
+                                        <td>3/2/2025</td>
+                                        <td>25000</td>
+                                        <td>10%</td>
+                                        <td>bla bla bla....</td>
+                                        <td>bla bla bla....</td>
+                                        <td><span class="badge bg-danger">Inactive</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer d-none border-top-0">
+<!-- Prism Code -->
+                        <pre class="language-html"><code class="language-html">&lt;div class="table-responsive"&gt;
+                            &lt;table class="table text-nowrap"&gt;
+                            &lt;thead class="table-primary"&gt;
+                            &lt;tr&gt;
+                            &lt;th scope="col"&gt;S.No&lt;/th&gt;
+                            &lt;th scope="col"&gt;Team&lt;/th&gt;
+                            &lt;th scope="col"&gt;Matches Won&lt;/th&gt;
+                            &lt;th scope="col"&gt;Win Ratio&lt;/th&gt;
+                            &lt;/tr&gt;
+                            &lt;/thead&gt;
+                            &lt;tbody&gt;
+                            &lt;tr&gt;
+                            &lt;th scope="row"&gt;
+                             01
+                            &lt;/th&gt;
+                            &lt;td&gt;
+                            Manchester
+                            &lt;/td&gt;
+                            &lt;td&gt;
+                            232
+                            &lt;/td&gt;
+                            &lt;td&gt;
+                            &lt;span class="badge bg-primary"&gt;42%&lt;/span&gt;
+                            &lt;/td&gt;
+                            &lt;/tr&gt;
+                            &lt;tr&gt;
+                            &lt;th scope="row"&gt;
+                                    02
+                                &lt;/th&gt;
+                                &lt;td&gt;
+                                    Barcelona
+                                &lt;/td&gt;
+                                &lt;td&gt;
+                                    175
+                                &lt;/td&gt;
+                                &lt;td&gt;&lt;span class="badge bg-primary"&gt;58%&lt;/span&gt;&lt;/td&gt;
+                            &lt;/tr&gt;
+                            &lt;tr&gt;
+                                &lt;th scope="row"&gt;
+                                    03
+                                &lt;/th&gt;
+                                &lt;td&gt;
+                                    Portugal
+                                &lt;/td&gt;
+                                &lt;td&gt;
+                                    126
+                                &lt;/td&gt;
+                                &lt;td&gt;&lt;span class="badge bg-primary"&gt;32%&lt;/span&gt;&lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/tbody&gt;
+                        &lt;tfoot class="table-primary"&gt;
+                            &lt;tr&gt;
+                                &lt;th scope="row"&gt;
+                                    Total
+                                &lt;/th&gt;
+                                &lt;td&gt;
+                                    United States
+                                &lt;/td&gt;
+                                &lt;td&gt;
+                                    558
+                                &lt;/td&gt;
+                                &lt;td&gt;&lt;span class="badge bg-primary"&gt;56%&lt;/span&gt;&lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/tfoot&gt;
+                    &lt;/table&gt;
+                &lt;/div&gt;</code></pre>
+<!-- Prism Code -->
+            </div>
+        </div>
+    </div>                 
+    </div>
+</div>
+
+                
+ <!-- SheetJS for Excel -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- jsPDF & AutoTable for PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+
+<script>
+    // ✅ Export to Excel
+function exportExcel() {
+  var table = document.querySelector("table");
+  var wb = XLSX.utils.table_to_book(table, { sheet: "Vendor Rates" });
+  var ws = wb.Sheets["Vendor Rates"];
+
+  // Loop through each cell to force mobile numbers as text
+  for (var cell in ws) {
+    if (cell[0] === '!') continue; // skip metadata
+    if (ws[cell].v && typeof ws[cell].v === "number" && ws[cell].v.toString().length >= 8) {
+      ws[cell].t = "s"; // set type to string
+      ws[cell].v = ws[cell].v.toString(); // convert to text
+    }
+  }
+
+  XLSX.writeFile(wb, "Vendor_RateList.xlsx");
+}
+
+    // ✅ Export to PDF
+    async function exportPDF() {
+        const { jsPDF } = window.jspdf;
+        var doc = new jsPDF();
+        doc.autoTable({ html: 'table' });
+        doc.save("Vendor_Details.pdf");
+    }
+</script>
+
+</body>
+</html>
+{% endblock %}

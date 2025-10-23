@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Page</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f8f9fa;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Blue wave background */
+      .wave-bg {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 45%;
+        z-index: 0;
+      }
+
+      /* Registration Card */
+      .register-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        padding: 3rem 2rem 2rem;
+        width: 500px;
+        max-width: 95%;
+        position: relative;
+        z-index: 2;
+        text-align: center;
+      }
+
+      /* Circle Icon */
+      .register-icon {
+        width: 90px;
+        height: 90px;
+        background-color: #1e73e8;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        font-size: 40px;
+        position: absolute;
+        top: -45px;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .form-control {
+        border-radius: 6px;
+        padding: 10px 12px;
+      }
+
+      .btn-register {
+        background-color: #1e73e8;
+        border: none;
+        font-weight: 600;
+        border-radius: 6px;
+        padding: 10px;
+        margin-top: 1rem;
+        letter-spacing: 0.5px;
+      }
+
+      .btn-register:hover {
+        background-color: #155bb5;
+      }
+
+      .login-link {
+        display: block;
+        text-align: center;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        color: #1e73e8;
+        text-decoration: none;
+      }
+
+      .login-link:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 480px) {
+        .register-card {
+          width: 90%;
+          padding: 2rem 1.5rem;
+        }
+
+        .register-icon {
+          width: 75px;
+          height: 75px;
+          font-size: 32px;
+          top: -38px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- SVG Wave Background -->
+    <svg
+      class="wave-bg"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1440 320"
+    >
+      <path
+        fill="#1e73e8"
+        fill-opacity="1"
+        d="M0,160 C360,300 1080,100 1440,240 L1440,320 L0,320 Z"
+      ></path>
+    </svg>
+
+    <!-- Registration Card -->
+    <div class="register-card">
+      <div class="register-icon">
+        <i class="bi bi-person-plus"></i>
+      </div>
+
+      <form class="mt-5">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Name"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="License Name"
+              required
+            />
+          </div>
+
+          <div class="col-md-6">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="License Number"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <input
+              type="email"
+              class="form-control"
+              placeholder="Email"
+              required
+            />
+          </div>
+
+          <div class="col-md-6">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Location"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <input
+              type="date"
+              class="form-control"
+              placeholder="Date of Registration"
+              required
+            />
+          </div>
+
+          <div class="col-md-6">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Mobile No (Username)"
+              required
+            />
+          </div>
+          <div class="col-md-6">
+            <input
+              type="password"
+              class="form-control"
+              placeholder="Password"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-register w-100 text-white">
+          REGISTER
+        </button>
+
+        <a href="{% url 'login' %}" class="login-link"
+          >Already have an account? Login</a
+        >
+      </form>
+    </div>
+  </body>
+</html>

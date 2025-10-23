@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'index.html' %}
+{% block content %}
+<head>
+<style>
+    .form-check-input:checked {
+        background-color: #5bc0de;  /* Light Blue */
+        border-color: #5bc0de;
+    }
+    .toggle-label {
+        font-weight: 500;
+        margin-left: 10px;
+    }
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customers</title>
+</head>
+<body>
+    <div>
+        <h1 class="page-title fw-medium fs-18 mb-2"></h1>
+        <p></p>
+    </div>
+  <div class="container mt-5">
+    <div class="card shadow-lg p-4">
+      <h4 class="mb-4  text-center">🧩 Edit Inclusion</h4>
+      <form>
+<!-- Package Info -->
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Package Name</label>
+          <select class="form-select">
+            <option selected disabled>Select Package</option>
+            <option>Honeymoon Delight - Manali</option>
+            <option>Adventure Thrill - Ladakh</option>
+            <option>Family Fun - Singapore</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Category Type</label>
+          <select class="form-select">
+            <option selected disabled>Select Inclusion Category</option>
+            <option>Hotel</option>
+            <option>Cab</option>
+            <option>Guide</option>
+            <option>Meals</option>
+            <option>Entry Tickets</option>
+            <option>Others</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Hotel Section -->
+      <div class="border rounded p-3 mb-4 bg-light">
+        <h6 class="text-secondary mb-3"><i class="bi bi-building"></i> Hotel Inclusion</h6>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Hotel (Vendor)</label>
+            <select class="form-select">
+              <option>Taj Gateway</option>
+              <option>Marriott Resort</option>
+              <option>Holiday Inn</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Room Type</label>
+            <input type="text" class="form-control" placeholder="Deluxe / Suite">
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Nights</label>
+            <input type="number" class="form-control" placeholder="2">
+          </div>
+          <div class="col-md-1">
+            <label class="form-label">Rating</label>
+            <input type="number" class="form-control" min="1" max="5" placeholder="5">
+          </div>
+        </div>
+      </div>
+
+      <!-- Cab Section -->
+      <div class="border rounded p-3 mb-4 bg-light">
+        <h6 class="text-secondary mb-3"><i class="bi bi-car-front"></i> Cab Inclusion</h6>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Cab (Vendor)</label>
+            <select class="form-select">
+              <option>ABC Travels</option>
+              <option>CityRide Rentals</option>
+              <option>ZoomGo</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Cab Type</label>
+            <input type="text" class="form-control" placeholder="Sedan / SUV">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Capacity</label>
+            <input type="number" class="form-control" placeholder="4">
+          </div>
+        </div>
+      </div>
+
+      <!-- Guide Section -->
+      <div class="border rounded p-3 mb-4 bg-light">
+        <h6 class="text-secondary mb-3"><i class="bi bi-person-badge"></i> Guide Inclusion</h6>
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Guide (Vendor)</label>
+            <select class="form-select">
+              <option>City Guide Agency</option>
+              <option>TravelExperts</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Language</label>
+            <input type="text" class="form-control" placeholder="English / Hindi">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Cost</label>
+            <input type="number" class="form-control" placeholder="1500">
+          </div>
+        </div>
+      </div>
+
+      <!-- Meals Section -->
+      <div class="border rounded p-3 mb-4 bg-light">
+        <h6 class="text-secondary mb-3"><i class="bi bi-egg-fried"></i> Meals Inclusion</h6>
+        <div class="row">
+          <div class="col-md-12">
+            <label class="form-label d-block">Select Meals</label>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" value="Breakfast" id="breakfast">
+              <label class="form-check-label" for="breakfast">Breakfast</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" value="Lunch" id="lunch">
+              <label class="form-check-label" for="lunch">Lunch</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="checkbox" value="Dinner" id="dinner">
+              <label class="form-check-label" for="dinner">Dinner</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Entry Tickets Section -->
+      <div class="border rounded p-3 mb-4 bg-light">
+        <h6 class="text-secondary mb-3"><i class="bi bi-ticket-detailed"></i> Entry Tickets</h6>
+        <input type="text" class="form-control" placeholder="e.g. Museum, Theme Park, Boating">
+      </div>
+
+      <!-- Others Section -->
+      <div class="border rounded p-3 mb-4 bg-light">
+        <h6 class="text-secondary mb-3"><i class="bi bi-info-circle"></i> Other Inclusions</h6>
+        <textarea class="form-control" rows="3" placeholder="Enter any additional inclusion notes..."></textarea>
+      </div>
+      <div class="col-md-6">
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" role="switch" id="switch-primary" checked="">
+          <label class="form-check-label" for="switch-primary">Active</label>
+        </div>
+      </div>
+      <!-- Submit -->
+      <div class="col-12 d-flex gap-2">
+        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-arrow-repeat me-1"></i> Update</button>
+        <button type="button" class="btn btn-danger-light btn-wave"><i class="bi bi-x-circle me-1"></i>Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<div class="container mt-5">
+  <div class="card shadow-lg p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class=" mb-0">📋 Inclusion Listing</h4>
+      <!-- <a href="#" class="btn btn-success btn-sm">
+        <i class="bi bi-plus-circle me-1"></i> Add New Inclusion
+      </a> -->
+    </div>
+    <div class="d-flex justify-content-end mb-3">
+      <button class="btn btn-success btn-sm me-2" onclick="exportExcel()">Export to Excel</button>
+      <button class="btn btn-danger btn-sm" onclick="exportPDF()">Export to PDF</button>
+    </div>
+    <div class="table-responsive">
+      <table class="table text-nowrap">
+        <thead class="table-primary">
+          <tr>
+            <th scope="col">S.No</th>
+            <th scope="col">Action</th>
+            <th scope="col">Package Name</th>
+            <th scope="col">Category</th>
+            <th scope="col">Vendor / Item</th>
+            <th scope="col">Details</th>
+            <th scope="col">Cost / Nights</th>
+            <th scope="col">Remarks</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">01</th>
+              <td>
+                <div class="hstack gap-2 fs-15">
+                  <a href="{% url 'editpackageinclusion' %}" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+                  <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-delete-bin-line"></i></a>
+                </div>
+              </td>
+              <td>Honeymoon Delight - Manali</td>
+              <td>Hotel</td>
+              <td>Taj Gateway</td>
+              <td>Room: Deluxe, Nights: 2</td>
+              <td>₹12,000</td>
+              <td>5-Star Stay</td>
+              <td><span class="badge bg-success">Active</span></td>
+            </tr>
+            <tr>
+              <th scope="row">02</th>
+                <td>
+                  <div class="hstack gap-2 fs-15">
+                    <a href="{% url 'editpackageinclusion' %}" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+                    <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-delete-bin-line"></i></a>
+                  </div>
+                </td>
+                <td>Adventure Thrill - Ladakh</td>
+                <td>Cab</td>
+                <td>ZoomGo</td>
+                <td>Type: SUV, Capacity: 6</td>
+                <td>₹8,000</td>
+                <td>Includes airport pickup</td>
+                <td><span class="badge bg-danger">Inactive</span></td>
+            </tr>
+          </tbody>
+        </table>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+</div>
+
+                
+ <!-- SheetJS for Excel -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- jsPDF & AutoTable for PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+
+
+<script>
+    // ✅ Export to Excel
+    function exportExcel() {
+        var table = document.querySelector("table");
+        var wb = XLSX.utils.table_to_book(table, { sheet: "Customers" });
+        XLSX.writeFile(wb, "Package_inclusion.xlsx");
+    }
+
+    // ✅ Export to PDF
+    async function exportPDF() {
+        const { jsPDF } = window.jspdf;
+        var doc = new jsPDF();
+        doc.autoTable({ html: 'table' });
+        doc.save("Package_inclusion.pdf");
+    }
+</script>
+
+</body>
+</html>
+{% endblock %}

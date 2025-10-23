@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'index.html' %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Guest Travel Preference</title>
+</head>
+<body>
+    <div class="col-xl-12">
+        <div class="card custom-card">
+            <div class="card-header justify-content-between">
+                <div class="card-title">
+                    <h3>Edit Travel Preference Form</h3>
+                </div>                      
+            </div>
+            <div class="card-body">
+                <form class="row g-3 mt-0">
+                    <div class="col-md-6">
+                        <label for="inputState" class="form-label">Travel Budget Range</label>
+                        <select id="inputState" class="form-select form-select-lg">
+                            <option selected>Choose...</option>
+                            <option>Low</option>
+                            <option>Medium</option>
+                            <option>Luxury</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Preferred Destinations</label>
+                            <input type="text" class="form-control" placeholder="Enter Destination" aria-label="">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="inputState" class="form-label">Meal Preference</label>
+                        <select id="inputState" class="form-select form-select-lg">
+                            <option selected>Choose...</option>
+                            <option>Veg</option>
+                            <option>Non-Veg</option>
+                        </select>
+                    </div>
+                     <div class="col-md-6">
+                        <label for="inputState" class="form-label">Accommodation Type</label>
+                        <select id="inputState" class="form-select form-select-lg">
+                            <option selected>Choose...</option>
+                            <option>3-Star</option>
+                            <option>5-Star</option>
+                            <option>Resort</option>
+                            <option>Villa</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="inputAddress" class="form-label">Address</label>
+                        <textarea class="form-control" id="text-area" rows="1"></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="inputEmail4" class="form-label">Travel Type</label>
+                        <div class="form-check">
+                            <!-- <input class="form-check-input" type="checkbox" value="" id="checkebox-sm" checked=""> -->
+                            <label class="form-check-label" for="checkebox-sm"></label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" value="" id="checkebox-sm" checked="">
+                        <label class="form-check-label" for="checkebox-sm">Solo</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" value="" id="checkebox-sm" checked="">
+                        <label class="form-check-label" for="checkebox-sm">Couple</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" value="" id="checkebox-sm" checked="">
+                        <label class="form-check-label" for="checkebox-sm">Family</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" value="" id="checkebox-sm" checked="">
+                        <label class="form-check-label" for="checkebox-sm">Group</label>
+                    </div>
+                    </div>
+
+
+                    <div class="col-12 d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Update</button>
+                        <button type="button" class="btn btn-danger-light btn-wave">Cancel</button>
+                    </div>
+                    <div class="d-flex justify-content-end">
+                        <div class="form-check form-switch d-flex align-items-center">
+                            <div class="toggle on me-2">
+                                <span></span>
+                            </div>
+                            <label class="toggle-label mb-0">Active</label><br><br>
+                        </div>
+                    </div>
+                    
+                </form><br>
+            </div>
+        </div>
+      
+        <div class="card-footer d-none border-top-0">
+<!-- Prism Code -->
+            <pre class="language-html"><code class="language-html">&lt;form class="row g-3 mt-0"&gt;
+                &lt;div class="col-md-6"&gt;
+                &lt;label class="form-label"&gt;First Name&lt;/label&gt;
+                &lt;input type="text" class="form-control" placeholder="First name"
+                aria-label="First name"&gt;
+                &lt;/div&gt;
+                &lt;div class="col-md-6"&gt;
+                &lt;label class="form-label"&gt;Last Name&lt;/label&gt;
+                &lt;input type="text" class="form-control" placeholder="Last name"
+                aria-label="Last name"&gt;
+                &lt;/div&gt;
+                &lt;div class="col-md-6"&gt;
+                &lt;label for="inputEmail4" class="form-label"&gt;Email&lt;/label&gt;
+                &lt;input type="email" class="form-control" id="inputEmail4"&gt;
+                &lt;/div&gt;
+                &lt;div class="col-md-6"&gt;
+                &lt;label for="inputPassword4" class="form-label"&gt;Password&lt;/label&gt;
+                &lt;input type="password" class="form-control" id="inputPassword4"&gt;
+                &lt;/div&gt;
+                &lt;div class="col-12"&gt;
+                &lt;label for="inputAddress" class="form-label"&gt;Address&lt;/label&gt;
+                &lt;input type="text" class="form-control" id="inputAddress"
+                placeholder="1234 Main St"&gt;
+                &lt;/div&gt;
+                &lt;div class="col-12"&gt;
+                &lt;label for="inputAddress2" class="form-label"&gt;Address 2&lt;/label&gt;
+                &lt;input type="text" class="form-control" id="inputAddress2"
+                placeholder="Apartment, studio, or floor"&gt;
+                &lt;/div&gt;
+                &lt;div class="col-md-6"&gt;
+                &lt;label for="inputCity" class="form-label"&gt;City&lt;/label&gt;
+                &lt;input type="text" class="form-control" id="inputCity"&gt;
+                &lt;/div&gt;
+                &lt;div class="col-md-4"&gt;
+                &lt;label for="inputState" class="form-label"&gt;State&lt;/label&gt;
+                &lt;select id="inputState" class="form-select"&gt;
+                &lt;option selected&gt;Choose...&lt;/option&gt;
+                &lt;option&gt;...&lt;/option&gt;
+                &lt;/select&gt;
+                &lt;/div&gt;
+                &lt;div class="col-md-2"&gt;
+                &lt;label for="inputZip" class="form-label"&gt;Zip&lt;/label&gt;
+                &lt;input type="text" class="form-control" id="inputZip"&gt;
+                &lt;/div&gt;
+                &lt;div class="col-12"&gt;
+                &lt;div class="form-check"&gt;
+                &lt;input class="form-check-input" type="checkbox" id="gridCheck3"&gt;
+                &lt;label class="form-check-label" for="gridCheck3"&gt;
+                    Check me out
+                &lt;/label&gt;
+                &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class="col-12"&gt;
+                &lt;button type="submit" class="btn btn-primary"&gt;Sign in&lt;/button&gt;
+                &lt;/div&gt;
+                &lt;/form&gt;</code></pre>
+                <!-- Prism Code -->
+            </div>
+
+        </div>
+</body>
+</html>
+{% endblock %}

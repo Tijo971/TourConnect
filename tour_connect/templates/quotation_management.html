@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'index.html' %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    body {
+      background-color: #f8f9fa;
+    }
+
+    .wizard {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 40px;
+      counter-reset: step;
+    }
+
+    .wizard::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: #dee2e6;
+      z-index: 0;
+      transform: translateY(-50%);
+    }
+
+    .step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      flex: 1;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      display: inline-block;
+      width: 35px;
+      height: 35px;
+      line-height: 35px;
+      border-radius: 50%;
+      background-color: #dee2e6;
+      color: #000;
+      font-weight: bold;
+      margin-bottom: 5px;
+      transition: 0.3s;
+    }
+
+    .step.active::before,
+    .step.completed::before {
+      background-color: #007bff;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(0,123,255,0.5);
+    }
+
+    .step p {
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .step.completed p {
+      color: #007bff;
+    }
+
+    .form-section {
+      display: none;
+    }
+
+    .form-section.active {
+      display: block;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<div class="container mt-5 mb-5">
+  <div class="card shadow-lg p-4">
+    <h3 class="mb-4">🧾 Quotation Management</h3>
+
+    <!-- Wizard Steps -->
+    <div class="wizard mb-4">
+      <div class="step active"><p>Client Info</p></div>
+      <div class="step"><p>Itinerary Details</p></div>
+      <div class="step"><p>Pricing & Terms</p></div>
+      <div class="step"><p>Send & Approval</p></div>
+    </div>
+
+    <!-- Step 1: Client Info -->
+    <div class="form-section active">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Client Name</label>
+          <input type="text" class="form-control" placeholder="Enter client name">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Contact Email</label>
+          <input type="email" class="form-control" placeholder="Enter email">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Phone Number</label>
+          <input type="text" class="form-control" placeholder="Enter phone number">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Travel Dates</label>
+          <input type="date" class="form-control">
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Itinerary -->
+    <div class="form-section">
+      <div class="mb-3">
+        <label class="form-label">Package Name</label>
+        <input type="text" class="form-control" placeholder="E.g. Honeymoon Delight - Manali">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Itinerary Details</label>
+        <textarea class="form-control" rows="4" placeholder="Day-wise itinerary details..."></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Inclusions</label>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" value=""> <label class="form-check-label">Hotel Stay</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" value=""> <label class="form-check-label">Cab</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" value=""> <label class="form-check-label">Meals</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Pricing -->
+    <div class="form-section">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Vendor Cost (₹)</label>
+          <input type="number" class="form-control" id="vendorCost">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Markup (%)</label>
+          <input type="number" class="form-control" id="markup">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Selling Price (₹)</label>
+          <input type="number" class="form-control" id="sellingPrice" readonly>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Send & Approval -->
+    <div class="form-section">
+      <div class="mb-3">
+        <label class="form-label">Send Quotation</label>
+        <select class="form-select">
+          <option>Email</option>
+          <option>WhatsApp</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Remarks / Notes</label>
+        <textarea class="form-control" rows="3" placeholder="Any special remarks or approval notes..."></textarea>
+      </div>
+      <div class="alert alert-warning">⚙ Quotation will go through approval workflow once submitted.</div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="d-flex justify-content-between mt-4">
+      <button class="btn btn-secondary" id="prevBtn" disabled>⬅ Previous</button>
+      <button class="btn btn-primary" id="nextBtn">Next ➡</button>
+    </div>
+
+  </div>
+  <div class="card shadow-sm mt-5 p-4">
+  <h5 class="mb-3"><i class="bi bi-table"></i> Quotation Records</h5>
+
+  <!-- Export Buttons -->
+  <div class="d-flex justify-content-end mb-3">
+    <button class="btn btn-success btn-sm me-2" onclick="exportExcel()"><i class="bi bi-file-earmark-excel"></i> Export to Excel</button>
+    <button class="btn btn-danger btn-sm" onclick="exportPDF()"><i class="bi bi-file-earmark-pdf"></i> Export to PDF</button>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive">
+    <table class="table text-nowrap align-middle">
+      <thead class="table-primary">
+        <tr>
+          <th scope="col">S.No</th>
+          <th scope="col">Action</th>
+          <th scope="col">Quotation ID</th>
+          <th scope="col">Client Name</th>
+          <th scope="col">Package Name</th>
+          <th scope="col">Travel Dates</th>
+          <th scope="col">Total Cost (₹)</th>
+          <th scope="col">Markup (%)</th>
+          <th scope="col">Final Price (₹)</th>
+          <th scope="col">Sent Via</th>
+          <th scope="col">Approval Status</th>
+          <th scope="col">Remarks</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>01</td>
+          <td>
+            <div class="hstack gap-2 fs-15">
+              <a href="" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+              <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-delete-bin-line"></i></a>
+         
+            </div>
+          </td>
+          <td>QTN-2025-001</td>
+          <td>Ravi Kumar</td>
+          <td>Honeymoon Delight - Manali</td>
+          <td>2025-11-05</td>
+          <td>12,000</td>
+          <td>20%</td>
+          <td>14,400</td>
+          <td>Email</td>
+          <td><span class="badge bg-warning text-dark">Pending Approval</span></td>
+          <td>Awaiting Manager’s Review</td>
+        </tr>
+
+        <tr>
+          <td>02</td>
+          <td>
+            <div class="hstack gap-2 fs-15">
+              <a href="" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+              <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-delete-bin-line"></i></a>
+              
+            </div>
+          </td>
+          <td>QTN-2025-002</td>
+          <td>Priya Sharma</td>
+          <td>Kerala Nature Bliss</td>
+          <td>2025-11-20</td>
+          <td>25,000</td>
+          <td>15%</td>
+          <td>28,750</td>
+          <td>WhatsApp</td>
+          <td><span class="badge bg-success">Approved</span></td>
+          <td>Approved by Sales Head</td>
+        </tr>
+
+        <tr>
+          <td>03</td>
+          <td>
+            <div class="hstack gap-2 fs-15">
+              <a href="" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+              <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-delete-bin-line"></i></a>
+            </div>
+          </td>
+          <td>QTN-2025-003</td>
+          <td>Arjun Verma</td>
+          <td>Goa Beach Escape</td>
+          <td>2025-12-10</td>
+          <td>18,500</td>
+          <td>10%</td>
+          <td>20,350</td>
+          <td>Email</td>
+          <td><span class="badge bg-danger">Rejected</span></td>
+          <td>Client requested modification</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+
+
+<script>
+function exportExcel() {
+  alert("Excel export feature coming soon!");
+}
+
+function exportPDF() {
+  alert("PDF export feature coming soon!");
+}
+</script>
+
+
+<script>
+  const steps = document.querySelectorAll('.step');
+  const sections = document.querySelectorAll('.form-section');
+  const nextBtn = document.getElementById('nextBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  let currentStep = 0;
+
+  nextBtn.addEventListener('click', () => {
+    if (currentStep < steps.length - 1) {
+      steps[currentStep].classList.remove('active');
+      steps[currentStep].classList.add('completed');
+      sections[currentStep].classList.remove('active');
+      currentStep++;
+      steps[currentStep].classList.add('active');
+      sections[currentStep].classList.add('active');
+      prevBtn.disabled = false;
+      if (currentStep === steps.length - 1) {
+        nextBtn.textContent = 'Submit';
+      }
+    } else {
+      alert('Quotation submitted for approval!');
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (currentStep > 0) {
+      steps[currentStep].classList.remove('active');
+      sections[currentStep].classList.remove('active');
+      currentStep--;
+      steps[currentStep].classList.add('active');
+      sections[currentStep].classList.add('active');
+      nextBtn.textContent = 'Next ➡';
+    }
+    if (currentStep === 0) prevBtn.disabled = true;
+  });
+
+  // Auto-calc selling price
+  document.getElementById('markup').addEventListener('input', () => {
+    const cost = parseFloat(document.getElementById('vendorCost').value) || 0;
+    const markup = parseFloat(document.getElementById('markup').value) || 0;
+    document.getElementById('sellingPrice').value = (cost + (cost * markup / 100)).toFixed(2);
+  });
+</script>
+</body>
+</html>
+{% endblock %}

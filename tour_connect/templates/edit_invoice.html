@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends 'index.html' %}
+{% block content %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1 class="page-title fw-medium fs-18 mb-2"></h1>
+        <p></p>
+    </div>
+    <div class="col-xl-12">
+        <div class="card custom-card">
+            <div class="card-header justify-content-between">
+                <div class="card-title">Edit Invoice Management</div>
+            </div>
+            <div class="card-body">
+                <form id="invoiceForm" method="post">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Booking ID</label>
+                            <input type="text" class="form-control" name="BookingID" placeholder="Enter Booking ID" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Invoice Type</label>
+                            <select class="form-select" name="InvoiceType" required>
+                                <option value="">Select Type</option>
+                                <option value="Customer">Customer Invoice</option>
+                                <option value="Vendor">Vendor Invoice</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Customer/Vendor Name</label>
+                            <input type="text" class="form-control" name="Name" placeholder="Enter Name" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">GSTIN</label>
+                            <input type="text" class="form-control" name="GSTIN" placeholder="Enter GSTIN (optional)" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Amount (₹)</label>
+                            <input type="number" class="form-control" name="Amount" id="Amount" required />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">CGST (%)</label>
+                            <input type="number" class="form-control" name="CGST" id="CGST" value="9" />
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">SGST (%)</label>
+                            <input type="number" class="form-control" name="SGST" id="SGST" value="9" />
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Total Amount</label>
+                        <input type="text" class="form-control" id="TotalAmount" readonly />
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary px-4"><i class="bi bi-save me-1"></i> Update</button>
+                        <button type="button" class="btn btn-danger-light btn-wave"><i class="bi bi-x-circle me-1"></i>Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card custom-card">
+                    <div class="card-header justify-content-between">
+                        <div class="card-title"><i class="bi bi-table"></i>  Invoice List</div>
+                        <div class="d-flex justify-content-end mb-3">
+                            <button class="btn btn-success btn-sm me-2" onclick="exportExcel()">Export to Excel</button>
+                            <button class="btn btn-danger btn-sm" onclick="exportPDF()">Export to PDF</button>
+                        </div>
+                    </div>  
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table text-nowrap">
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th scope="col">Booking ID</th>
+                                        <th scope="col">Action</th>
+                                        <th scope="col">Invoice Type</th>
+                                        <th scope="col">Customer/Vendor Name</th>
+                                        <th scope="col">GSTIN</th>
+                                        <th scope="col">Amount (₹)</th>
+                                        <th scope="col">CGST (%)</th>
+                                        <th scope="col">SGST (%)</th>
+                                        <th scope="col">Total Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">1001</th>
+                                        <td>
+                                            <div class="hstack gap-2 fs-15">
+                                                <a href="{% url 'editinvoice' %}" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+                                                <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-delete-bin-line"></i></a>
+                                                <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-printer-line"></i></a>
+                                                <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-warning-transparent rounded-pill"><i class="ri-mail-send-line"></i></a>
+                                            </div>
+                                        </td>
+                                        <td>Customer</td>
+                                        <td>Rahul Nair</td>
+                                        <td>29ABCDE1234F1Z5</td>
+                                        <td>25,000.00</td>
+                                        <td>2,250.00</td>
+                                        <td>2,250.00</td>
+                                        <td>29,500.00</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">1002</th>
+                                        <td>
+                                            <div class="hstack gap-2 fs-15">
+                                                <a href="{% url 'editinvoice' %}" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-edit-line"></i></a>
+                                                <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"><i class="ri-delete-bin-line"></i></a>
+                                                <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-info-transparent rounded-pill"><i class="ri-printer-line"></i></a>
+                                                <a href="javascript:void(0);" class="btn btn-icon btn-sm btn-warning-transparent rounded-pill"><i class="ri-mail-send-line"></i></a>
+                                            </div>
+                                        </td>
+                                        <td>Customer</td>
+                                        <td>Rahul Nair</td>
+                                        <td>29ABCDE1234F1Z5</td>
+                                        <td>25,000.00</td>
+                                        <td>2,250.00</td>
+                                        <td>2,250.00</td>
+                                        <td>29,500.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer d-none border-top-0">
+<!-- Prism Code -->
+                    <pre class="language-html"><code class="language-html">&lt;div class="table-responsive"&gt;
+                            &lt;table class="table text-nowrap"&gt;
+                            &lt;thead class="table-primary"&gt;
+                            &lt;tr&gt;
+                            &lt;th scope="col"&gt;S.No&lt;/th&gt;
+                            &lt;th scope="col"&gt;Team&lt;/th&gt;
+                            &lt;th scope="col"&gt;Matches Won&lt;/th&gt;
+                            &lt;th scope="col"&gt;Win Ratio&lt;/th&gt;
+                            &lt;/tr&gt;
+                            &lt;/thead&gt;
+                            &lt;tbody&gt;
+                            &lt;tr&gt;
+                            &lt;th scope="row"&gt;
+                             01
+                            &lt;/th&gt;
+                            &lt;td&gt;
+                            Manchester
+                            &lt;/td&gt;
+                            &lt;td&gt;
+                            232
+                            &lt;/td&gt;
+                            &lt;td&gt;
+                            &lt;span class="badge bg-primary"&gt;42%&lt;/span&gt;
+                            &lt;/td&gt;
+                            &lt;/tr&gt;
+                            &lt;tr&gt;
+                            &lt;th scope="row"&gt;
+                                    02
+                                &lt;/th&gt;
+                                &lt;td&gt;
+                                    Barcelona
+                                &lt;/td&gt;
+                                &lt;td&gt;
+                                    175
+                                &lt;/td&gt;
+                                &lt;td&gt;&lt;span class="badge bg-primary"&gt;58%&lt;/span&gt;&lt;/td&gt;
+                            &lt;/tr&gt;
+                            &lt;tr&gt;
+                                &lt;th scope="row"&gt;
+                                    03
+                                &lt;/th&gt;
+                                &lt;td&gt;
+                                    Portugal
+                                &lt;/td&gt;
+                                &lt;td&gt;
+                                    126
+                                &lt;/td&gt;
+                                &lt;td&gt;&lt;span class="badge bg-primary"&gt;32%&lt;/span&gt;&lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/tbody&gt;
+                        &lt;tfoot class="table-primary"&gt;
+                            &lt;tr&gt;
+                                &lt;th scope="row"&gt;
+                                    Total
+                                &lt;/th&gt;
+                                &lt;td&gt;
+                                    United States
+                                &lt;/td&gt;
+                                &lt;td&gt;
+                                    558
+                                &lt;/td&gt;
+                                &lt;td&gt;&lt;span class="badge bg-primary"&gt;56%&lt;/span&gt;&lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/tfoot&gt;
+                    &lt;/table&gt;
+                &lt;/div&gt;</code></pre>
+<!-- Prism Code -->
+            </div>
+        </div>
+    </div>                 
+</div>
+</div>
+
+
+<script>
+  document.getElementById('Amount').addEventListener('input', calcTotal);
+  document.getElementById('CGST').addEventListener('input', calcTotal);
+  document.getElementById('SGST').addEventListener('input', calcTotal);
+
+  function calcTotal() {
+    let amount = parseFloat(document.getElementById('Amount').value) || 0;
+    let cgst = parseFloat(document.getElementById('CGST').value) || 0;
+    let sgst = parseFloat(document.getElementById('SGST').value) || 0;
+    let total = amount + (amount * (cgst + sgst) / 100);
+    document.getElementById('TotalAmount').value = total.toFixed(2);
+  }
+</script>
+
+<script>
+    // ✅ Export to Excel
+    function exportExcel() {
+        var table = document.querySelector("table");
+        var wb = XLSX.utils.table_to_book(table, { sheet: "Customers" });
+        XLSX.writeFile(wb, "invoice.xlsx");
+    }
+
+    // ✅ Export to PDF
+    async function exportPDF() {
+        const { jsPDF } = window.jspdf;
+        var doc = new jsPDF();
+        doc.autoTable({ html: 'table' });
+        doc.save("invoice.pdf");
+    }
+</script>
+
+</body>
+</html>
+{% endblock %}

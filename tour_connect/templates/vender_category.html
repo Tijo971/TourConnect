@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% extends 'index.html' %} {% block content %}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vender Category</title>
+  </head>
+  <body>
+    <div class="row">
+      <div class="col-xl-4">
+        <div class="card custom-card">
+          <div class="card-header justify-content-between">
+            <div class="card-title">Add Vendor Category</div>
+          </div>
+          <div class="card-body">
+            <form>
+              <div class="mb-3">
+                <label for="form-text" class="form-label fs-14 text-dark"
+                  >Category Name *</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="form-text"
+                  placeholder="Enter Category Name"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="comment" class="form-label">Description</label>
+                <textarea
+                  class="form-control"
+                  id="comment"
+                  rows="5"
+                  placeholder="Enter Short Description"
+                ></textarea>
+              </div>
+              <div class="form-check form-switch mb-2">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  role="switch"
+                  id="switch-primary"
+                  checked=""
+                />
+                <label class="form-check-label" for="switch-primary"
+                  >Active</label
+                >
+              </div>
+              <div class="mt-4">
+                <button type="submit" class="btn btn-primary px-4">
+                  <i class="bi bi-save me-1"></i> Save
+                </button>
+                <button type="button" class="btn btn-danger-light btn-wave">
+                  <i class="bi bi-x-circle me-1"></i>Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="card-footer d-none border-top-0">
+            <!-- Prism Code -->
+            <pre
+              class="language-html"
+            ><code class="language-html">&lt;form&gt;&lt;div class="row mb-3"&gt; &lt;label for="inputEmail3"
+                                class="col-sm-2 col-form-label"&gt;Email&lt;/label&gt;
+                                &lt;div class="col-sm-10"&gt;
+                                &lt;input type="email" class="form-control" id="inputEmail3"&gt;
+                                &lt;/div&gt;
+                                &lt;/div&gt;
+                                &lt;div class="row mb-3"&gt;
+                                &lt;label for="inputPassword3"
+                                class="col-sm-2 col-form-label"&gt;Password&lt;/label&gt;
+                                &lt;div class="col-sm-10"&gt;
+                                &lt;input type="password" class="form-control" id="inputPassword3"&gt;
+                                &lt;/div&gt;
+                                &lt;/div&gt;
+                                &lt;fieldset class="row mb-3"&gt;
+                                &lt;legend class="col-form-label col-sm-2 pt-0"&gt;Qualified&lt;/legend&gt;
+                                &lt;div class="col-sm-10"&gt;
+                                &lt;div class="form-check"&gt;
+                                &lt;input class="form-check-input" type="radio"
+                                name="gridRadios" id="gridRadios1" value="option1"
+                                checked&gt;
+                                &lt;label class="form-check-label" for="gridRadios1"&gt;
+                                Prelims
+                                &lt;/label&gt;
+                                &lt;/div&gt;
+                                &lt;div class="form-check disabled"&gt;
+                                &lt;input class="form-check-input" type="radio"
+                                name="gridRadios" id="gridRadios2" value="option3"
+                                disabled&gt;
+                                &lt;label class="form-check-label" for="gridRadios2"&gt;
+                                Mains
+                                &lt;/label&gt;
+                                &lt;/div&gt;
+                                &lt;div class="form-check"&gt;
+                                &lt;input class="form-check-input" type="checkbox"
+                                id="gridCheck1"&gt;
+                                &lt;label class="form-check-label" for="gridCheck1"&gt;
+                                Certified
+                                &lt;/label&gt;
+                                &lt;/div&gt;
+                                &lt;/div&gt;
+                                &lt;/fieldset&gt;
+                                &lt;button type="submit" class="btn btn-primary"&gt;Sign in&lt;/button&gt;
+                                &lt;/form&gt;</code></pre>
+            <!-- Prism Code -->
+          </div>
+        </div>
+      </div>
+      <div class="col-xl-8">
+        <div class="card custom-card">
+          <div class="card-header justify-content-between">
+            <div class="card-title">
+              <i class="bi bi-table"></i>
+              Vendor Category List
+            </div>
+            <form class="form-inline">
+              <input
+                class="form-control mr-sm-2"
+                type="search"
+                placeholder="Search"
+                aria-label="Search"
+              />
+            </form>
+          </div>
+          <div class="d-flex justify-content-start mb-3 p-3">
+            <button class="btn btn-success btn-sm me-2" onclick="exportExcel()">
+              Export to Excel
+            </button>
+            <button class="btn btn-danger btn-sm" onclick="exportPDF()">
+              Export to PDF
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table text-nowrap">
+                <thead>
+                  <tr>
+                    <th scope="col">S.No</th>
+                    <th scope="col">Action</th>
+                    <th scope="col">Category Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">1</th>
+                    <td>
+                      <div class="hstack gap-2 flex-wrap">
+                        <a
+                          href="{% url 'editvendor_category' %}"
+                          class="text-info fs-14 lh-1"
+                          ><i class="ri-edit-line"></i
+                        ></a>
+                        <a
+                          href="javascript:void(0);"
+                          class="text-danger fs-14 lh-1"
+                          aria-label="Lock"
+                          ><i class="ri-lock-line"></i
+                        ></a>
+                      </div>
+                    </td>
+                    <td>Cabs</td>
+                    <td>N/A</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">2</th>
+                    <td>
+                      <div class="hstack gap-2 flex-wrap">
+                        <a
+                          href="{% url 'editvendor_category' %}"
+                          class="text-info fs-14 lh-1"
+                          ><i class="ri-edit-line"></i
+                        ></a>
+                        <a
+                          href="javascript:void(0);"
+                          class="text-danger fs-14 lh-1"
+                          ><i class="ri-delete-bin-5-line"></i
+                        ></a>
+                      </div>
+                    </td>
+                    <td>Hotels</td>
+                    <td>N/A</td>
+                    <td>
+                      <span class="badge bg-danger">InActive</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">3</th>
+                    <td>
+                      <div class="hstack gap-2 flex-wrap">
+                        <a
+                          href="{% url 'editvendor_category' %}"
+                          class="text-info fs-14 lh-1"
+                          ><i class="ri-edit-line"></i
+                        ></a>
+                        <a
+                          href="javascript:void(0);"
+                          class="text-danger fs-14 lh-1"
+                          ><i class="ri-delete-bin-5-line"></i
+                        ></a>
+                      </div>
+                    </td>
+                    <td>Resorts</td>
+                    <td>N/A</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">4</th>
+                    <td>
+                      <div class="hstack gap-2 flex-wrap">
+                        <a
+                          href="{% url 'editvendor_category' %}"
+                          class="text-info fs-14 lh-1"
+                          ><i class="ri-edit-line"></i></a
+                        ><a
+                          href="javascript:void(0);"
+                          class="text-danger fs-14 lh-1"
+                          ><i class="ri-lock-line"></i
+                        ></a>
+                      </div>
+                    </td>
+                    <td>Buses</td>
+                    <td>N/A</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">5</th>
+                    <td>
+                      <div class="hstack gap-2 flex-wrap">
+                        <a
+                          href="{% url 'editvendor_category' %}"
+                          class="text-info fs-14 lh-1"
+                          ><i class="ri-edit-line"></i
+                        ></a>
+                        <a
+                          href="javascript:void(0);"
+                          class="text-danger fs-14 lh-1"
+                          ><i class="ri-delete-bin-5-line"></i
+                        ></a>
+                      </div>
+                    </td>
+                    <td>Train Tickets</td>
+                    <td>N/A</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">6</th>
+                    <td>
+                      <div class="hstack gap-2 flex-wrap">
+                        <a
+                          href="{% url 'editvendor_category' %}"
+                          class="text-info fs-14 lh-1"
+                          ><i class="ri-edit-line"></i
+                        ></a>
+                        <a
+                          href="javascript:void(0);"
+                          class="text-danger fs-14 lh-1"
+                          ><i class="ri-delete-bin-5-line"></i
+                        ></a>
+                      </div>
+                    </td>
+                    <td>Flight Tickets</td>
+                    <td>N/A</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">7</th>
+                    <td>
+                      <div class="hstack gap-2 flex-wrap">
+                        <a
+                          href="{% url 'editvendor_category' %}"
+                          class="text-info fs-14 lh-1"
+                          ><i class="ri-edit-line"></i
+                        ></a>
+                        <a
+                          href="javascript:void(0);"
+                          class="text-danger fs-14 lh-1"
+                          ><i class="ri-lock-line"></i
+                        ></a>
+                      </div>
+                    </td>
+                    <td>Guide</td>
+                    <td>N/A</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card-footer d-none border-top-0">
+            <!-- Prism Code -->
+            <pre
+              class="language-html"
+            ><code class="language-html">&lt;div class="table-responsive"&gt;
+            &lt;table class="table text-nowrap table-bordered"&gt;
+                &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th scope="col"&gt;User&lt;/th&gt;
+                &lt;th scope="col"&gt;Status&lt;/th&gt;
+                &lt;th scope="col"&gt;Email&lt;/th&gt;
+                &lt;th scope="col"&gt;Action&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;
+                    &lt;div class="d-flex align-items-center"&gt;
+                        &lt;span class="avatar avatar-xs me-2 online avatar-rounded"&gt;
+                            &lt;img src="../assets/images/faces/13.jpg" alt="img"&gt;
+                        &lt;/span&gt;Sukuro Kim
+                    &lt;/div&gt;
+                &lt;/th&gt;
+                &lt;td&gt;&lt;span class="badge bg-success-transparent"&gt;Active&lt;/span&gt;&lt;/td&gt;
+                &lt;td&gt;kimosukuro@gmail.com&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;div class="hstack gap-2 flex-wrap"&gt;
+                        &lt;a href="javascript:void(0);" class="text-info fs-14 lh-1"&gt;&lt;i
+                                class="ri-edit-line"&gt;&lt;/i&gt;&lt;/a&gt;
+                        &lt;a href="javascript:void(0);" class="text-danger fs-14 lh-1"&gt;&lt;i
+                                class="ri-delete-bin-5-line"&gt;&lt;/i&gt;&lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;
+                    &lt;div class="d-flex align-items-center"&gt;
+                        &lt;span class="avatar avatar-xs me-2 offline avatar-rounded"&gt;
+                            &lt;img src="../assets/images/faces/6.jpg" alt="img"&gt;
+                        &lt;/span&gt;Hasimna
+                    &lt;/div&gt;
+                &lt;/th&gt;
+                &lt;td&gt;&lt;span class="badge bg-light text-dark"&gt;Inactive&lt;/span&gt;&lt;/td&gt;
+                &lt;td&gt;hasimna2132@gmail.com&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;div class="hstack gap-2 flex-wrap"&gt;
+                        &lt;a href="javascript:void(0);" class="text-info fs-14 lh-1"&gt;&lt;i
+                                class="ri-edit-line"&gt;&lt;/i&gt;&lt;/a&gt;
+                        &lt;a href="javascript:void(0);" class="text-danger fs-14 lh-1"&gt;&lt;i
+                                class="ri-delete-bin-5-line"&gt;&lt;/i&gt;&lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;
+                    &lt;div class="d-flex align-items-center"&gt;
+                        &lt;span class="avatar avatar-xs me-2 online avatar-rounded"&gt;
+                            &lt;img src="../assets/images/faces/15.jpg" alt="img"&gt;
+                        &lt;/span&gt;Azimo Khan
+                    &lt;/div&gt;
+                &lt;/th&gt;
+                &lt;td&gt;&lt;span class="badge bg-success-transparent"&gt;Active&lt;/span&gt;&lt;/td&gt;
+                &lt;td&gt;azimokhan421@gmail.com&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;div class="hstack gap-2 flex-wrap"&gt;
+                        &lt;a href="javascript:void(0);" class="text-info fs-14 lh-1"&gt;&lt;i
+                                class="ri-edit-line"&gt;&lt;/i&gt;&lt;/a&gt;
+                        &lt;a href="javascript:void(0);" class="text-danger fs-14 lh-1"&gt;&lt;i
+                                class="ri-delete-bin-5-line"&gt;&lt;/i&gt;&lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th scope="row"&gt;
+                    &lt;div class="d-flex align-items-center"&gt;
+                        &lt;span class="avatar avatar-xs me-2 online avatar-rounded"&gt;
+                            &lt;img src="../assets/images/faces/5.jpg" alt="img"&gt;
+                        &lt;/span&gt;Samantha Julia
+                    &lt;/div&gt;
+                &lt;/th&gt;
+                &lt;td&gt;&lt;span class="badge bg-success-transparent"&gt;Active&lt;/span&gt;&lt;/td&gt;
+                &lt;td&gt;julianasams143@gmail.com&lt;/td&gt;
+                &lt;td&gt;
+                    &lt;div class="hstack gap-2 flex-wrap"&gt;
+                        &lt;a href="javascript:void(0);" class="text-info fs-14 lh-1"&gt;&lt;i
+                                class="ri-edit-line"&gt;&lt;/i&gt;&lt;/a&gt;
+                        &lt;a href="javascript:void(0);" class="text-danger fs-14 lh-1"&gt;&lt;i
+                                class="ri-delete-bin-5-line"&gt;&lt;/i&gt;&lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+            <!-- Prism Code -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ✅ Export to Excel
+      function exportExcel() {
+        var table = document.querySelector("table");
+        var wb = XLSX.utils.table_to_book(table, { sheet: "Customers" });
+        XLSX.writeFile(wb, "Vendor_Category_List.xlsx");
+      }
+
+      // ✅ Export to PDF
+      async function exportPDF() {
+        const { jsPDF } = window.jspdf;
+        var doc = new jsPDF();
+        doc.autoTable({ html: "table" });
+        doc.save("Vendor_Category_List.pdf");
+      }
+    </script>
+  </body>
+</html>
+{% endblock %}

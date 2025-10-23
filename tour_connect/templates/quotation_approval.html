@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% extends 'index.html' %} {% block content %}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="card shadow-sm mt-5 p-4">
+      <h5 class="mb-3">
+        <i class="bi bi-table"></i> Quotation Approval / Rejection
+      </h5>
+
+      <!-- Export Buttons -->
+      <div class="d-flex justify-content-end mb-3">
+        <button class="btn btn-success btn-sm me-2" onclick="exportExcel()">
+          <i class="bi bi-file-earmark-excel"></i> Export to Excel
+        </button>
+        <button class="btn btn-danger btn-sm" onclick="exportPDF()">
+          <i class="bi bi-file-earmark-pdf"></i> Export to PDF
+        </button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive">
+        <table class="table text-nowrap">
+          <thead class="table-primary">
+            <tr>
+              <th scope="col">S.No</th>
+              <th scope="col">Action</th>
+              <th scope="col">Quotation ID</th>
+              <th scope="col">Client Name</th>
+              <th scope="col">Package Name</th>
+              <th scope="col">Travel Dates</th>
+              <th scope="col">Total Cost (₹)</th>
+              <th scope="col">Markup (%)</th>
+              <th scope="col">Final Price (₹)</th>
+              <th scope="col">Sent Via</th>
+              <th scope="col">Approval Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">01</th>
+
+              <td>
+                <div class="hstack gap-2 fs-15">
+                  <a
+                    href="#"
+                    class="btn btn-icon btn-sm btn-info-transparent rounded-pill"
+                    ><i class="ri-edit-line"></i
+                  ></a>
+                  <a
+                    href="javascript:void(0);"
+                    class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"
+                    ><i class="ri-delete-bin-line"></i
+                  ></a>
+                </div>
+              </td>
+              <td>QTN-2025-101</td>
+              <td>Shalini Menon</td>
+              <td>Andaman Adventure</td>
+              <td>2025-11-15</td>
+              <td>30,000</td>
+              <td>12%</td>
+              <td>33,600</td>
+              <td>Email</td>
+              <td>
+                <button type="button" class="btn btn-success btn-wave">
+                  Approve
+                </button>
+                <button type="button" class="btn btn-danger btn-wave">
+                  Reject
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">02</th>
+
+              <td>
+                <div class="hstack gap-2 fs-15">
+                  <a
+                    href="#"
+                    class="btn btn-icon btn-sm btn-info-transparent rounded-pill"
+                    ><i class="ri-edit-line"></i
+                  ></a>
+                  <a
+                    href="javascript:void(0);"
+                    class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"
+                    ><i class="ri-delete-bin-line"></i
+                  ></a>
+                </div>
+              </td>
+              <td>QTN-2025-101</td>
+              <td>Shalini Menon</td>
+              <td>Andaman Adventure</td>
+              <td>2025-11-15</td>
+              <td>30,000</td>
+              <td>12%</td>
+              <td>33,600</td>
+              <td>Email</td>
+              <td>
+                <button type="button" class="btn btn-success btn-wave">
+                  Approve
+                </button>
+                <button type="button" class="btn btn-danger btn-wave">
+                  Reject
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      // ✅ Export to Excel
+      function exportExcel() {
+        var table = document.querySelector("table");
+        var wb = XLSX.utils.table_to_book(table, { sheet: "Customers" });
+        XLSX.writeFile(wb, "qutation_approval_details.xlsx");
+      }
+
+      // ✅ Export to PDF
+      async function exportPDF() {
+        const { jsPDF } = window.jspdf;
+        var doc = new jsPDF();
+        doc.autoTable({ html: "table" });
+        doc.save("qutation_approval_details.pdf");
+      }
+    </script>
+  </body>
+</html>
+{% endblock %}

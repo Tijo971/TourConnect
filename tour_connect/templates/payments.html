@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% extends 'index.html' %} {% block content %}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="card shadow-sm mt-4 p-4">
+      <h5 class="mb-3">
+        <i class="bi bi-cash-stack"></i> Payment Management - Receipts &
+        Settlements
+      </h5>
+
+      <form>
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label">Payment Date</label>
+            <input type="date" class="form-control" required />
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Package Name</label>
+            <select class="form-select">
+              <option selected disabled>Choose Package</option>
+              <option>Manali Honeymoon Delight</option>
+              <option>Kerala Adventure</option>
+              <option>Goa Relaxation</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Customer / Vendor</label>
+            <select class="form-select">
+              <option selected disabled>Select</option>
+              <option>Ravi Kumar (Customer)</option>
+              <option>Taj Gateway (Vendor)</option>
+              <option>ABC Travels (Vendor)</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Payment Type</label>
+            <select class="form-select">
+              <option>Customer Receipt</option>
+              <option>Vendor Settlement</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Payment Mode</label>
+            <select class="form-select">
+              <option>Cash</option>
+              <option>Bank Transfer</option>
+              <option>UPI</option>
+              <option>Card</option>
+              <option>Cheque</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Reference / Transaction No.</label>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Enter Ref No."
+            />
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Payment Amount (₹)</label>
+            <input type="number" class="form-control" placeholder="0.00" />
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Balance Amount (₹)</label>
+            <input
+              type="number"
+              class="form-control"
+              placeholder="0.00"
+              readonly
+            />
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Remarks</label>
+            <textarea class="form-control" rows="2"></textarea>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label">Status</label>
+            <select class="form-select">
+              <option>Pending</option>
+              <option>Partial</option>
+              <option>Settled</option>
+            </select>
+          </div>
+
+          <div class="mt-4">
+            <button type="submit" class="btn btn-primary px-4">
+              <i class="bi bi-save me-1"></i> Save
+            </button>
+            <button type="button" class="btn btn-danger-light btn-wave">
+              <i class="bi bi-x-circle me-1"></i>Cancel
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="card shadow-sm mt-5 p-4">
+      <h5 class="mb-3"><i class="bi bi-table"></i> Payment Management</h5>
+      <div class="d-flex justify-content-end mb-3">
+        <button class="btn btn-success btn-sm me-2" onclick="exportExcel()">
+          Export to Excel
+        </button>
+        <button class="btn btn-danger btn-sm" onclick="exportPDF()">
+          Export to PDF
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table text-nowrap">
+          <thead class="table-primary">
+            <tr>
+              <th>S.No</th>
+              <th>Action</th>
+              <th>Payment Date</th>
+              <th>Package</th>
+              <th>Payer / Payee</th>
+              <th>Type</th>
+              <th>Mode</th>
+              <th>Ref No.</th>
+              <th>Amount (₹)</th>
+              <th>Balance (₹)</th>
+              <th>Status</th>
+              <th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td>
+                <div class="hstack gap-2 fs-15">
+                  <a
+                    href="#"
+                    class="btn btn-icon btn-sm btn-info-transparent rounded-pill"
+                    ><i class="ri-edit-line"></i
+                  ></a>
+                  <a
+                    href="#"
+                    class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"
+                    ><i class="ri-delete-bin-line"></i
+                  ></a>
+                  <a
+                    href="#"
+                    class="btn btn-icon btn-sm btn-info-transparent rounded-pill"
+                  >
+                    <i class="ri-printer-line"></i>
+                  </a>
+                </div>
+              </td>
+              <td>2025-10-21</td>
+              <td>Honeymoon Delight - Manali</td>
+              <td>Ravi Kumar</td>
+              <td>Customer Receipt</td>
+              <td>UPI</td>
+              <td>TXN12345</td>
+              <td>15,000</td>
+              <td>0</td>
+              <td><span class="badge bg-success">Settled</span></td>
+              <td>Full Payment Received</td>
+            </tr>
+
+            <tr>
+              <td>02</td>
+              <td>
+                <div class="hstack gap-2 fs-15">
+                  <a
+                    href="#"
+                    class="btn btn-icon btn-sm btn-info-transparent rounded-pill"
+                    ><i class="ri-edit-line"></i
+                  ></a>
+                  <a
+                    href="#"
+                    class="btn btn-icon btn-sm btn-danger-transparent rounded-pill"
+                    ><i class="ri-delete-bin-line"></i
+                  ></a>
+                </div>
+              </td>
+              <td>2025-10-20</td>
+              <td>Kerala Adventure</td>
+              <td>Taj Gateway</td>
+              <td>Vendor Settlement</td>
+              <td>Bank Transfer</td>
+              <td>BNK55678</td>
+              <td>25,000</td>
+              <td>5,000</td>
+              <td><span class="badge bg-warning">Partial</span></td>
+              <td>Final Payment Pending</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      // ✅ Export to Excel
+      function exportExcel() {
+        var table = document.querySelector("table");
+        var wb = XLSX.utils.table_to_book(table, { sheet: "Customers" });
+        XLSX.writeFile(wb, "payment_details.xlsx");
+      }
+
+      // ✅ Export to PDF
+      async function exportPDF() {
+        const { jsPDF } = window.jspdf;
+        var doc = new jsPDF();
+        doc.autoTable({ html: "table" });
+        doc.save("payment_details.pdf");
+      }
+    </script>
+  </body>
+</html>
+{% endblock %}
